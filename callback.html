@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Adobe Sign OAuth Callback</title>
+</head>
+<body style="font-family: Arial; padding: 40px;">
+<h2>Adobe Sign OAuth Successful</h2>
+<p>Copy the code below into your notebook:</p>
+
+<pre id="code" style="background:#eee;padding:15px;font-size:14px;"></pre>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const code = params.get("code");
+const error = params.get("error");
+
+document.getElementById("code").textContent =
+  code ? code :
+  (error ? "ERROR: " + error :
+  "No code found in URL.");
+</script>
+
+</body>
+</html>
